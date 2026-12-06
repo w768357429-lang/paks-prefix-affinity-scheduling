@@ -2,9 +2,15 @@
 
 **对应稿件版本：v1.0.0（2026-12-06，投稿 The Journal of Supercomputing）**
 
+Repository: <https://github.com/w768357429-lang/paks-prefix-affinity-scheduling>
+
+```bash
+git clone https://github.com/w768357429-lang/paks-prefix-affinity-scheduling.git
+```
+
 Manuscript version: **v1.0.0** (2026-12-06); repository version: **1.0.0** — keep the two in sync (see `VERSION`, `CHANGELOG.md`).
 
-仓库版本：`1.0.0`（见同目录 `VERSION` 与 `CHANGELOG.md`；标签 `v1.0.0` 在仓库上线时打，因为此前尚未创建远端）
+仓库版本：`1.0.0`（见 `VERSION` 与 `CHANGELOG.md`；远端已上线，标签 `v1.0.0` 随下一次 push 打，命令见 `docs/PUSH.md`）
 
 Junyi Wu, Wenhao Li, Jiayang Chen, Lei He, Bingli Hu
 
@@ -13,7 +19,7 @@ Junyi Wu, Wenhao Li, Jiayang Chen, Lei He, Bingli Hu
 ## 仓库结构
 
 ```
-paks-llm-serving/
+paks-prefix-affinity-scheduling/
 ├── code/
 │   ├── paks/              # 模拟器（sim.py 调度/缓存/分块，workload.py 负载生成）
 │   ├── 01_clean.py        # raw(参数+种子) -> data/processed（调用 01_run_grid.py 跑 1,800 次运行）
@@ -39,16 +45,17 @@ paks-llm-serving/
 pip install -r requirements.txt      # numpy 2.5.4 / pandas 3.1.1 / matplotlib 3.11.2
 ./run_all.ps1                        # Windows；Linux/macOS 用 ./run_all.sh
 # 等价于依次执行：
-#   python code/01_clean.py    约 11 分钟（串行），code/results/ 与 data/processed/ 各 12 个 CSV
+#   python code/01_clean.py    约 11 分钟（串行），code/results/ 与 data/processed/ 各 12 个 CSV（无 trace 时 11 个）
 #   python code/02_features.py 写出 code/agg/*.csv
 #   python code/03_analysis.py 写出 output/tables/table7_capacity.csv 等
 #   python code/03_figures.py  写出 output/figures/*.pdf
 ```
 
 每步产出：
-1. `01_clean.py`（内部调用 `01_run_grid.py`） → `code/results/` 下 12 个 CSV，共 1,800 次运行（exp1 360 / exp2 288 / exp3 288 / exp4 90 / exp5 54；辅助 exp6 189 / exp7 72 / exp8 162 / tiers 90 / exp10 36 / chunk 45 / exp11 126）。
-2. `02_aggregate.py` → `code/agg/`，按 (mix, rate, policy) 等键求三 seed 均值/标准差。
-3. `03_figures.py` → 论文 Figure 2–8 与 Figure 1 架构图（`output/figures`）。
+1. `01_clean.py`（内部调用 `01_run_grid.py`）→ `code/results/` 与 `data/processed/` 各 **12 个 CSV**，共 1,800 次运行（exp1 360 / exp2 288 / exp3 288 / exp4 90 / exp5 54；辅助 exp6 189 / exp7 72 / exp8 162 / tiers 90 / exp10 36 / chunk 45 / exp11 126）。**未放公开 trace 时为 11 个 CSV、1,638 次运行**，`exp8` 会自动跳过并打印提示。
+2. `02_features.py`（包装 `02_aggregate.py`）→ `code/agg/`，按 (mix, rate, policy) 等键求三 seed 均值/标准差。
+3. `03_analysis.py` → `output/tables/`，论文 Table 7–13 的 CSV 版本。
+4. `03_figures.py` → 论文 Figure 1–8（`output/figures`，矢量 PDF）。
 
 ## 预期输出（关键数字，便于一眼核对）
 
@@ -93,9 +100,12 @@ python code/04_sensitivity.py      # 参数敏感性
   author  = {Wu, Junyi and Li, Wenhao and Chen, Jiayang and He, Lei and Hu, Bingli},
   journal = {The Journal of Supercomputing},
   year    = {2026},
-  note    = {Manuscript under review}
+  url     = {https://github.com/w768357429-lang/paks-prefix-affinity-scheduling},
+  note    = {Manuscript under review; code and data: https://github.com/w768357429-lang/paks-prefix-affinity-scheduling}
 }
 ```
+
+代码与数据（GitHub）：<https://github.com/w768357429-lang/paks-prefix-affinity-scheduling>
 
 ## 许可
 

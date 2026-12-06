@@ -1,9 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite the paper below."
 title: "PAKS: Prefix-Affinity and KV-Cache-Aware Scheduling for SLO-Constrained LLM Serving on Heterogeneous GPU Clusters"
+type: software
 version: 1.0.0
 date-released: 2026-12-06
-license: MIT
+repository-code: "https://github.com/w768357429-lang/paks-prefix-affinity-scheduling"
+license:
+  - MIT
+  - CC-BY-4.0
 authors:
   - family-names: Wu
     given-names: Junyi
@@ -31,3 +35,5 @@ preferred-citation:
       given-names: Bingli
   journal: "The Journal of Supercomputing"
   year: 2026
+  notes: "Under review."
+notes: "Manuscript v1.0.0 under review at The Journal of Supercomputing; code is MIT, data are CC BY 4.0."
