@@ -1,0 +1,381 @@
+{
+  "root": "E:\\DSHData\\workspace\\paks-jos",
+  "repo_name": "paks-jos",
+  "manuscript": "E:\\DSHData\\workspace\\paks-jos\\paper\\main.tex",
+  "paper_title": "",
+  "summary": {
+    "fail": 11,
+    "warn": 19,
+    "pass": 10
+  },
+  "results": [
+    {
+      "code": "C01",
+      "block": "1",
+      "sev": "FAIL",
+      "msg": "根目录没有 README",
+      "where": ".",
+      "hint": "跑 scaffold_package.py 生成（内置 README 模板）"
+    },
+    {
+      "code": "D01",
+      "block": "2",
+      "sev": "WARN",
+      "msg": "没有 data/raw（data/ 下用了自定义布局）",
+      "where": "data/",
+      "hint": "若确有原始数据，放 data/raw/；若结构不同，README 必须写明 raw 等价物在哪（坑 ②）"
+    },
+    {
+      "code": "D02",
+      "block": "2",
+      "sev": "WARN",
+      "msg": "没有 data/processed（清洗产物与原始混放）",
+      "where": "data/",
+      "hint": "清洗产物单独目录，且能被 code/01_*.py 重建"
+    },
+    {
+      "code": "D03",
+      "block": "2",
+      "sev": "FAIL",
+      "msg": "没有数据字典",
+      "where": "data/DATA_DICTIONARY.md",
+      "hint": "按 data/DATA_DICTIONARY.md 模板逐变量写含义/单位/缺失编码/来源（坑 ①）"
+    },
+    {
+      "code": "D04",
+      "block": "2",
+      "sev": "WARN",
+      "msg": "未找到 data/processed 下的表格，无法核对字典覆盖率",
+      "where": "data/processed",
+      "hint": "确认清洗产物是 csv/tsv/jsonl"
+    },
+    {
+      "code": "D05",
+      "block": "2",
+      "sev": "WARN",
+      "msg": "未说明缺失值编码",
+      "where": "DATA_DICTIONARY",
+      "hint": "写明：NA 表示未测量；-999 表示不适用；0 与缺失区别"
+    },
+    {
+      "code": "D06",
+      "block": "2",
+      "sev": "WARN",
+      "msg": "未见单位说明",
+      "where": "DATA_DICTIONARY",
+      "hint": "每个数值变量标单位"
+    },
+    {
+      "code": "D07",
+      "block": "2",
+      "sev": "WARN",
+      "msg": "文件名未与论文表图对应",
+      "where": "data/, output/",
+      "hint": "用 table2.csv / fig3.pdf 命名，或给 manifest 映射"
+    },
+    {
+      "code": "D08",
+      "block": "2",
+      "sev": "WARN",
+      "msg": "有 45–90MB 文件：data/traces/BurstGPT_1.csv (51MB)",
+      "where": "data/",
+      "hint": "建议 git lfs track 或外链"
+    },
+    {
+      "code": "D09",
+      "block": "2",
+      "sev": "FAIL",
+      "msg": "缺 .gitattributes 且有大文件",
+      "where": ".gitattributes",
+      "hint": "加 LFS 规则"
+    },
+    {
+      "code": "D10",
+      "block": "2",
+      "sev": "FAIL",
+      "msg": "没有清洗脚本，只给了最终数据",
+      "where": "code/",
+      "hint": "补 code/01_clean.py：raw → processed（坑 ②）"
+    },
+    {
+      "code": "D11",
+      "block": "2",
+      "sev": "WARN",
+      "msg": "未见数据许可声明",
+      "where": "data/README",
+      "hint": "建议 CC-BY-4.0（要求署名）或 CC0（公有领域）"
+    },
+    {
+      "code": "D12",
+      "block": "2",
+      "sev": "PASS",
+      "msg": "数据文件无本机绝对路径",
+      "where": "",
+      "hint": ""
+    },
+    {
+      "code": "K01",
+      "block": "3",
+      "sev": "PASS",
+      "msg": "分阶段代码文件 112 个",
+      "where": "",
+      "hint": ""
+    },
+    {
+      "code": "K02",
+      "block": "3",
+      "sev": "WARN",
+      "msg": "脚本类型缺：清洗",
+      "where": "code/",
+      "hint": "清洗/分析/稳健性分开编号（01_clean, 03_analysis, 04_robustness）"
+    },
+    {
+      "code": "K03",
+      "block": "3",
+      "sev": "WARN",
+      "msg": "没有一键入口脚本",
+      "where": "run_all.sh",
+      "hint": "给 run_all.sh 串起 01→02→03→04（坑：审稿人不想读 20 个脚本）"
+    },
+    {
+      "code": "K04",
+      "block": "3",
+      "sev": "PASS",
+      "msg": "依赖已基本锁定（requirements.txt，3 条）",
+      "where": "",
+      "hint": ""
+    },
+    {
+      "code": "K05",
+      "block": "3",
+      "sev": "PASS",
+      "msg": "随机种子已设置（74 处）",
+      "where": "",
+      "hint": ""
+    },
+    {
+      "code": "K06",
+      "block": "3",
+      "sev": "FAIL",
+      "msg": "代码含 21 处本机绝对路径",
+      "where": "code/",
+      "hint": "改相对路径：Path(__file__).resolve().parent / 'data'"
+    },
+    {
+      "code": "K07",
+      "block": "3",
+      "sev": "PASS",
+      "msg": "未见硬编码凭据",
+      "where": "",
+      "hint": ""
+    },
+    {
+      "code": "K08",
+      "block": "3",
+      "sev": "PASS",
+      "msg": "脚本写 output/ 或 results/",
+      "where": "",
+      "hint": ""
+    },
+    {
+      "code": "K10",
+      "block": "3",
+      "sev": "WARN",
+      "msg": "Python 语法检查未过：tmp_q1.py:1, tmp_q2.py:1, tmp_q3.py:1",
+      "where": "code/",
+      "hint": "可能只是 py2 语法；确认能被目标解释器执行"
+    },
+    {
+      "code": "K11",
+      "block": "3",
+      "sev": "PASS",
+      "msg": "数据访问走相对路径 data/",
+      "where": "",
+      "hint": ""
+    },
+    {
+      "code": "L01",
+      "block": "4",
+      "sev": "FAIL",
+      "msg": "根目录没有 LICENSE",
+      "where": "LICENSE",
+      "hint": "代码 MIT 或 Apache-2.0；scaffold_package.py 会填好年份与作者"
+    },
+    {
+      "code": "L03",
+      "block": "4",
+      "sev": "WARN",
+      "msg": "数据许可未单独声明",
+      "where": "README / LICENSE-DATA",
+      "hint": "代码 MIT + 数据 CC-BY-4.0 是通用组合"
+    },
+    {
+      "code": "L04",
+      "block": "4",
+      "sev": "FAIL",
+      "msg": "没有 CITATION.cff",
+      "where": "CITATION.cff",
+      "hint": "scaffold_package.py 生成后填真值；CFF 1.2.0 字段见 references/checklist.md"
+    },
+    {
+      "code": "L07",
+      "block": "4",
+      "sev": "SKIP",
+      "msg": "无论文标题，跳过仓库名核对",
+      "where": "paks-jos",
+      "hint": ""
+    },
+    {
+      "code": "L08",
+      "block": "4",
+      "sev": "WARN",
+      "msg": "没有 git tag",
+      "where": ".",
+      "hint": "git tag -a v1.0.0 -m 'manuscript v1.0'；无 tag 就无法锚定「仓库这版对应论文哪版」"
+    },
+    {
+      "code": "E01",
+      "block": "5",
+      "sev": "FAIL",
+      "msg": "没有伦理声明",
+      "where": "README 的 Ethics 段",
+      "hint": "写审批编号/知情同意，或明确 N/A 及理由（无声明会被要求补）"
+    },
+    {
+      "code": "E02",
+      "block": "5",
+      "sev": "SKIP",
+      "msg": "无伦理段，跳过编号核对",
+      "where": "",
+      "hint": ""
+    },
+    {
+      "code": "E03",
+      "block": "5",
+      "sev": "PASS",
+      "msg": "processed 表头未见直接身份字段",
+      "where": "",
+      "hint": ""
+    },
+    {
+      "code": "E04",
+      "block": "5",
+      "sev": "PASS",
+      "msg": "未见密钥/凭据文件",
+      "where": "",
+      "hint": ""
+    },
+    {
+      "code": "E05",
+      "block": "5",
+      "sev": "WARN",
+      "msg": "未见「哪些数据不可公开及原因」",
+      "where": "README",
+      "hint": "有版权或受控数据时明确写：为何不上传 + 如何获取"
+    },
+    {
+      "code": "E06",
+      "block": "5",
+      "sev": "SKIP",
+      "msg": "未见匿名化处理（非双盲投稿可忽略）",
+      "where": "README",
+      "hint": "双盲期用 anonymous.4open.science 或去作者信息"
+    },
+    {
+      "code": "S01",
+      "block": "6",
+      "sev": "FAIL",
+      "msg": "根目录缺：README.md, LICENSE, CITATION.cff",
+      "where": ".",
+      "hint": "补齐三件套"
+    },
+    {
+      "code": "S02",
+      "block": "6",
+      "sev": "FAIL",
+      "msg": "缺目录：output",
+      "where": ".",
+      "hint": "标准结构：data/{raw,processed}, code/, output/"
+    },
+    {
+      "code": "S03",
+      "block": "6",
+      "sev": "WARN",
+      "msg": "data/ 下没有 raw/processed 分层",
+      "where": "data/",
+      "hint": "raw 与 processed 必须分开（坑 ②）；自定义布局要在 README 里说明对应关系"
+    },
+    {
+      "code": "S04",
+      "block": "6",
+      "sev": "WARN",
+      "msg": "没有 .gitignore",
+      "where": ".gitignore",
+      "hint": "scaffold_package.py 生成 .gitignore（含 __pycache__/.venv/.env）"
+    },
+    {
+      "code": "S05",
+      "block": "6",
+      "sev": "WARN",
+      "msg": "仓库混入 12 个构建/日志文件",
+      "where": "code/hwval.log",
+      "hint": "git rm --cached 并加进 .gitignore"
+    },
+    {
+      "code": "S06",
+      "block": "6",
+      "sev": "SKIP",
+      "msg": "output/ 缺失（S02 已报）",
+      "where": "",
+      "hint": ""
+    },
+    {
+      "code": "S07",
+      "block": "6",
+      "sev": "WARN",
+      "msg": "仓库偏大：973 文件 / 73MB",
+      "where": ".",
+      "hint": "剔除中间产物；数据走 LFS/外链"
+    },
+    {
+      "code": "S08",
+      "block": "6",
+      "sev": "PASS",
+      "msg": "无压缩包/解压目录重复",
+      "where": "",
+      "hint": ""
+    },
+    {
+      "code": "S09",
+      "block": "6",
+      "sev": "SKIP",
+      "msg": "无 docs/（可选）",
+      "where": "",
+      "hint": ""
+    },
+    {
+      "code": "V01",
+      "block": "V",
+      "sev": "FAIL",
+      "msg": "仓库没有版本标识（README/CITATION/VERSION 都没有）",
+      "where": ".",
+      "hint": "README 顶部写「对应稿件版本」+ CITATION.version（坑 ④）"
+    },
+    {
+      "code": "M03",
+      "block": "M",
+      "sev": "SKIP",
+      "msg": "论文未给仓库链接",
+      "where": "",
+      "hint": ""
+    },
+    {
+      "code": "M04",
+      "block": "M",
+      "sev": "WARN",
+      "msg": "无法确认「论文这版 ↔ 仓库这版」对应关系",
+      "where": "",
+      "hint": "README 顶部固定一行：对应稿件 vX.Y（提交日期）；改稿必更新（坑 ④）"
+    }
+  ]
+}

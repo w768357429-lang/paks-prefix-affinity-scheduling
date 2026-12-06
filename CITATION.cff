@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below."
+title: "PAKS: Prefix-Affinity and KV-Cache-Aware Scheduling for SLO-Constrained LLM Serving on Heterogeneous GPU Clusters"
+version: 1.0.0
+date-released: 2026-12-06
+license: MIT
+authors:
+  - family-names: Wu
+    given-names: Junyi
+  - family-names: Li
+    given-names: Wenhao
+  - family-names: Chen
+    given-names: Jiayang
+  - family-names: He
+    given-names: Lei
+  - family-names: Hu
+    given-names: Bingli
+preferred-citation:
+  type: article
+  title: "PAKS: Prefix-Affinity and KV-Cache-Aware Scheduling for SLO-Constrained LLM Serving on Heterogeneous GPU Clusters"
+  authors:
+    - family-names: Wu
+      given-names: Junyi
+    - family-names: Li
+      given-names: Wenhao
+    - family-names: Chen
+      given-names: Jiayang
+    - family-names: He
+      given-names: Lei
+    - family-names: Hu
+      given-names: Bingli
+  journal: "The Journal of Supercomputing"
+  year: 2026
