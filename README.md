@@ -1,6 +1,6 @@
 # PAKS: Prefix-Affinity and KV-Cache-Aware Scheduling for SLO-Constrained LLM Serving on Heterogeneous GPU Clusters
 
-**对应稿件版本：v1.0.0（2026-12-06，投稿 The Journal of Supercomputing）**
+**Manuscript version: v1.0.0 (2026-12-06); under review at The Journal of Supercomputing**
 
 Repository: <https://github.com/w768357429-lang/paks-prefix-affinity-scheduling>
 
@@ -8,91 +8,104 @@ Repository: <https://github.com/w768357429-lang/paks-prefix-affinity-scheduling>
 git clone https://github.com/w768357429-lang/paks-prefix-affinity-scheduling.git
 ```
 
-Manuscript version: **v1.0.0** (2026-12-06); repository version: **1.0.0** — keep the two in sync (see `VERSION`, `CHANGELOG.md`).
-
-仓库版本：`1.0.0`（见 `VERSION` 与 `CHANGELOG.md`；远端已上线，标签 `v1.0.0` 随下一次 push 打，命令见 `docs/PUSH.md`）
+Repository version: **1.0.0** (see `VERSION` and `CHANGELOG.md`). The two version numbers are kept in sync;
+the `v1.0.0` git tag is pushed with the next commit (commands in `docs/PUSH.md`).
 
 Junyi Wu, Wenhao Li, Jiayang Chen, Lei He, Bingli Hu
 
-本仓库是上述论文的复现包：一个离散事件模拟器、全部实验网格脚本、以及论文所有表图所依据的结果 CSV。
+This repository is the reproduction package for the paper above: a discrete-event simulator, the full
+experiment grid, and every result table that the paper's tables and figures are built from.
 
-## 仓库结构
+## Repository layout
 
 ```
 paks-prefix-affinity-scheduling/
 ├── code/
-│   ├── paks/              # 模拟器（sim.py 调度/缓存/分块，workload.py 负载生成）
-│   ├── 01_clean.py        # raw(参数+种子) -> data/processed（调用 01_run_grid.py 跑 1,800 次运行）
-│   ├── 01_run_grid.py     # 主网格本体（12 张表的数据来源）
-│   ├── 02_features.py     # data/processed -> code/agg（按 mix/rate/policy 求三 seed 均值/标准差）
-│   ├── 03_analysis.py     # code/agg -> output/tables（论文 Table 7–13 的 CSV）
-│   ├── 03_figures.py      # 生成论文 8 张图（output/figures）
-│   └── 04_*.py            # 稳健性/敏感性/trace 回放/chunk 扫描/20-seed 复核等
+│   ├── paks/              # simulator (sim.py: scheduling, cache, chunking; workload.py: load generation)
+│   ├── 01_clean.py        # raw (parameters + seeds) -> data/processed; calls 01_run_grid.py
+│   ├── 01_run_grid.py     # the 1,800-run grid behind all 12 result tables
+│   ├── 02_features.py     # data/processed -> code/agg (per mix/rate/policy mean and std over seeds)
+│   ├── 03_analysis.py     # code/agg -> output/tables (CSV versions of Tables 7-13)
+│   ├── 03_figures.py      # paper Figures 1-8 -> output/figures
+│   └── 04_*.py            # robustness, sensitivity, trace replay, chunk sweep, 20-seed power check
 ├── data/
-│   ├── raw/README.md      # 公开 trace 的获取方式（不随仓库分发）
-│   ├── processed/         # 论文表图所依据的结果 CSV（17 个）
-│   └── DATA_DICTIONARY.md # 45 个字段的含义与单位
+│   ├── raw/README.md      # how to obtain the public traces (not redistributed here)
+│   ├── processed/         # the result CSVs behind the paper's tables and figures (17 files)
+│   └── DATA_DICTIONARY.md # meaning and units of all 45 fields
 ├── output/
-│   ├── figures/           # 论文 8 张图（PDF，矢量）
-│   └── EXPECTED.md        # 预期数字与论文表对照
-├── docs/ETHICS.md         # 伦理与数据合规说明
+│   ├── figures/           # paper Figures 1-8 (vector PDF)
+│   └── EXPECTED.md        # expected numbers, table by table
+├── docs/ETHICS.md         # ethics and data-compliance statement
 └── run_all.ps1 / run_all.sh
 ```
 
-## 复现步骤（按顺序）
+## Reproduction steps (in order)
 
 ```bash
 pip install -r requirements.txt      # numpy 2.5.4 / pandas 3.1.1 / matplotlib 3.11.2
-./run_all.ps1                        # Windows；Linux/macOS 用 ./run_all.sh
-# 等价于依次执行：
-#   python code/01_clean.py    约 11 分钟（串行），code/results/ 与 data/processed/ 各 12 个 CSV（无 trace 时 11 个）
-#   python code/02_features.py 写出 code/agg/*.csv
-#   python code/03_analysis.py 写出 output/tables/table7_capacity.csv 等
-#   python code/03_figures.py  写出 output/figures/*.pdf
+./run_all.ps1                        # Windows; on Linux/macOS use ./run_all.sh
+# equivalent to, in order:
+#   python code/01_clean.py    ~11 min serial; 12 CSVs in code/results/ and data/processed/
+#   python code/02_features.py writes code/agg/*.csv
+#   python code/03_analysis.py writes output/tables/table7_capacity.csv and friends
+#   python code/03_figures.py  writes output/figures/*.pdf
 ```
 
-每步产出：
-1. `01_clean.py`（内部调用 `01_run_grid.py`）→ `code/results/` 与 `data/processed/` 各 **12 个 CSV**，共 1,800 次运行（exp1 360 / exp2 288 / exp3 288 / exp4 90 / exp5 54；辅助 exp6 189 / exp7 72 / exp8 162 / tiers 90 / exp10 36 / chunk 45 / exp11 126）。**未放公开 trace 时为 11 个 CSV、1,638 次运行**，`exp8` 会自动跳过并打印提示。
-2. `02_features.py`（包装 `02_aggregate.py`）→ `code/agg/`，按 (mix, rate, policy) 等键求三 seed 均值/标准差。
-3. `03_analysis.py` → `output/tables/`，论文 Table 7–13 的 CSV 版本。
-4. `03_figures.py` → 论文 Figure 1–8（`output/figures`，矢量 PDF）。
+What each step produces:
 
-## 预期输出（关键数字，便于一眼核对）
+1. `01_clean.py` (which calls `01_run_grid.py`) writes **12 CSVs** to `code/results/` and mirrors them to
+   `data/processed/`: 1,800 runs in total (exp1 360 / exp2 288 / exp3 288 / exp4 90 / exp5 54; auxiliary
+   exp6 189 / exp7 72 / exp8 162 / tiers 90 / exp10 36 / chunk 45 / exp11 126).
+   **Without the public traces the grid writes 11 CSVs and runs 1,638 configurations**; `exp8` is skipped
+   with a printed note.
+2. `02_features.py` (a thin wrapper around `02_aggregate.py`) writes `code/agg/`, the per
+   (mix, rate, policy) mean and standard deviation over the three seeds.
+3. `03_analysis.py` writes `output/tables/`, CSV versions of Tables 7-13.
+4. `03_figures.py` writes Figures 1-8 to `output/figures/` (vector PDF).
 
-| 论文位置 | 量 | 期望值 |
+## Expected output (key numbers, for a quick check)
+
+| In the paper | Quantity | Expected value |
 |---|---|---|
-| 摘要 / Table 7 | chat 容量 | PAKS **33.9** req/s（vLLM 28.5、亲和基线 32.9） |
-| Table 7 | rag / longctx / batch 容量 | 15.7 / 6.2 / 10.8 req/s |
-| Table 8 | chat@40 p99 TPOT | PAKS **65.4** ms（vLLM 125.1、亲和 78.0） |
-| Table 3 | chat@50 峰值 KV 占用 | PAKS 41.7%、亲和 68.0%、vLLM 90.4% |
-| Table 9 | 消融（chat 两档均值） | PAKS 68.9、去亲和 49.6、去缓存 15.7 |
-| Table 12 | trace 差值 | conv +2.9–3.8；BurstGPT +2.5/−3.8/−4.6；code −2.4–3.8 |
-| 20-seed 复核 | chat 容量差 | +0.87 req/s，95% 区间 [0.36, 1.39] |
+| Abstract / Table 7 | conversational capacity | PAKS **33.9** req/s (vLLM 28.5, affinity router 32.9) |
+| Table 7 | retrieval / long-context / batch capacity | 15.7 / 6.2 / 10.8 req/s |
+| Table 8 | chat at 40 req/s, p99 TPOT | PAKS **65.4** ms (vLLM 125.1, affinity 78.0) |
+| Table 3 | chat at 50 req/s, peak KV occupancy | PAKS 41.7%, affinity 68.0%, vLLM 90.4% |
+| Table 9 | ablation, mean of the two chat loads | PAKS 68.9, without affinity 49.6, without cache 15.7 |
+| Table 12 | trace deltas | conversation +2.9 to +3.8; BurstGPT +2.5 / -3.8 / -4.6; code -2.4 to -3.8 |
+| 20-seed check | capacity gap on conversational traffic | +0.87 req/s, 95% interval [0.36, 1.39] |
 
-完整对照见 `output/EXPECTED.md`。若重跑不一致：先查 Python/库版本与种子，**不要据此改论文**。
+The full table-by-table mapping is in `output/EXPECTED.md`. If a rerun disagrees, check the Python and
+library versions and the seeds first; **do not adjust the paper to match a rerun**.
 
-可选实验（各自独立、写入 `code/results/`）：
+Optional experiments (independent, each writes to `code/results/`):
 
 ```bash
-python code/04_trace_replay.py     # 需要先按 data/raw/README.md 下载公开 trace
-python code/04_band_sweep.py       # 门宽扫描
-python code/04_cost_perturb.py     # 代价模型 ±20% 扰动
-python code/04_chunk_sweep.py      # 固定 chunk 扫描
-python code/04_power_check.py      # 20-seed 样本外复核（680 次运行）
-python code/04_sensitivity.py      # 参数敏感性
+python code/04_trace_replay.py     # needs the public traces, see data/raw/README.md
+python code/04_band_sweep.py       # routing-band sweep
+python code/04_cost_perturb.py     # +/-20% perturbation of the cost model
+python code/04_chunk_sweep.py      # fixed prefill chunk size
+python code/04_power_check.py      # 20-seed out-of-sample check (680 runs)
+python code/04_sensitivity.py      # policy-parameter sensitivity
 ```
 
-## 数据来源
+## Data
 
-- **合成负载**：由 `code/paks/workload.py` 按论文 §2.3 的参数生成（Zipf 前缀流行度、log-normal 尾长度、三档 SLO tier）。种子与参数即"原始数据"，可直接重建。
-- **公开 trace**：Azure LLM inference trace（conversation / code）与 BurstGPT 由第三方发布，**不随仓库分发**；获取方式与许可见 `data/raw/README.md`。
-- `data/processed` 是本仓库自己的实验输出，不是第三方数据。
+- **Synthetic workloads** are generated by `code/paks/workload.py` from the parameters in Section 2.3 of the
+  paper (Zipf prefix popularity, log-normal tail lengths, three SLO tiers). The parameters and seeds are the
+  raw data; the workloads can be rebuilt exactly.
+- **Public traces**: the Azure LLM inference trace (conversation, code) and BurstGPT are published by third
+  parties and are **not redistributed here**; see `data/raw/README.md` for links and licenses.
+- `data/processed` holds this repository's own experiment output, not third-party data.
 
-## 伦理与合规
+## Ethics and compliance
 
-本研究是纯仿真研究：不涉及人类受试者、动物实验或个人数据；模拟的请求由公开参数合成，trace 回放使用公开发布的聚合 trace。**伦理审批编号：不适用（N/A）**——没有涉及人类或动物的审批需要登记，理由与论文 Ethics 段一致，详见 `docs/ETHICS.md`。
+This is a simulation-only study: no human participants, no animal subjects, no personal data. Requests are
+synthesised from published parameters, and trace replay uses aggregate traces that are already public.
+**Ethics approval: not applicable (N/A)**; the reasoning matches the Ethics statement of the paper and is
+spelled out in `docs/ETHICS.md`.
 
-## 引用
+## Citation
 
 ```bibtex
 @article{wu2026paks,
@@ -105,10 +118,10 @@ python code/04_sensitivity.py      # 参数敏感性
 }
 ```
 
-代码与数据（GitHub）：<https://github.com/w768357429-lang/paks-prefix-affinity-scheduling>
+Code and data: <https://github.com/w768357429-lang/paks-prefix-affinity-scheduling>
 
-## 许可
+## License
 
-- 代码：MIT（`LICENSE`）
-- 本仓库数据（`data/processed`、`output/`）：CC BY 4.0（`LICENSE-DATA`）
-- 第三方 trace：遵循其原始许可，见 `data/raw/README.md`
+- Code: MIT (`LICENSE`).
+- Data produced here (`data/processed`, `output/`): CC BY 4.0 (`LICENSE-DATA`).
+- Third-party traces: under their original licenses, see `data/raw/README.md`.
