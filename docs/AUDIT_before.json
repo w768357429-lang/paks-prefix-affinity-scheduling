@@ -1,7 +1,7 @@
 {
-  "root": "E:\\DSHData\\workspace\\paks-jos",
-  "repo_name": "paks-jos",
-  "manuscript": "E:\\DSHData\\workspace\\paks-jos\\paper\\main.tex",
+  "root": ".",
+  "repo_name": ".",
+  "manuscript": "paper/main.tex",
   "paper_title": "",
   "summary": {
     "fail": 11,
@@ -222,7 +222,7 @@
       "block": "4",
       "sev": "SKIP",
       "msg": "无论文标题，跳过仓库名核对",
-      "where": "paks-jos",
+      "where": ".",
       "hint": ""
     },
     {
