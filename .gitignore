@@ -1,0 +1,22 @@
+# Python bytecode and local environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.env
+
+# Intermediate simulation and aggregation outputs (mirrored into data/processed/)
+code/results/
+code/agg/
+
+# Third-party traces are downloaded by the user, never committed
+data/raw/traces/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

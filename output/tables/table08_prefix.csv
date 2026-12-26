@@ -1,0 +1,13 @@
+workload,metric,0.0,0.8,1.1,1.4
+"chat, 30 req/s",PAKS hit (%),27.7,49.1,69.0,84.2
+"chat, 30 req/s",Affinity hit (%),27.0,47.2,66.6,82.2
+"chat, 30 req/s",vLLM hit (%),5.2,23.5,49.7,71.4
+"chat, 30 req/s",PAKS p99 TTFT (ms),582,437,397,392
+"chat, 30 req/s",Affinity p99 TTFT (ms),691,653,586,577
+"chat, 30 req/s",vLLM p99 TTFT (ms),821,738,584,539
+"rag, 16 req/s",PAKS hit (%),27.2,48.1,67.6,83.5
+"rag, 16 req/s",Affinity hit (%),20.8,38.3,57.8,75.9
+"rag, 16 req/s",vLLM hit (%),5.1,22.6,49.1,71.5
+"rag, 16 req/s",PAKS p99 TTFT (ms),2053,1608,1447,1223
+"rag, 16 req/s",Affinity p99 TTFT (ms),1953,1913,1889,1943
+"rag, 16 req/s",vLLM p99 TTFT (ms),1943,1904,1670,1587

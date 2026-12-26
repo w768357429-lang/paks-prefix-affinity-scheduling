@@ -1,0 +1,4 @@
+family,PAKS,w/o affinity,w/o cache,w/o adaptive chunk,w/o laxity,Delta cache (pp)
+chat,68.9,49.6,15.7,68.2,68.8,-53.2
+rag,65.2,55.7,48.1,64.6,65.9,-17.1
+longctx,59.4,57.2,49.7,59.4,60.0,-9.7

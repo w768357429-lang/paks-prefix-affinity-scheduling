@@ -1,0 +1,10 @@
+system,Cache-aware routing,KV-aware admission,Adaptive chunk,Hetero
+vLLM,no,preempt only,no,no
+Sarathi-Serve,no,preempt only,static,no
+SGLang,local only,preempt only,no,no
+Preble,yes,no,no,no
+Llumnix,migrate,no,no,no
+DistServe,no,no,static,no
+DualMap,yes,no,no,no
+PEEK,queue-local,thrash-aware,no,no
+PAKS (this work),"yes, gated","yes, with eviction",yes,yes

@@ -1,0 +1,415 @@
+{
+  "generated_by": "code/03_analysis.py",
+  "reference_source": "Submitted manuscript to The Journal of Supercomputing (LaTeX table environments tab:workloads .. tab:fair)",
+  "verification_method": "Cell values are formatted from data/processed CSVs / package constants at manuscript precision and compared against manuscript_reference.py after LaTeX markup and thousands-separator normalization. Boldface highlighting and table caption LaTeX math are not compared.",
+  "summary": {
+    "tables_total": 14,
+    "quantitative_tables": 13,
+    "qualitative_tables": 1,
+    "cells_checked_total": 575,
+    "numeric_cells_checked": 539,
+    "text_cells_checked": 36,
+    "cells_matched": 575,
+    "cells_mismatched": 0,
+    "tables_all_matched": 14,
+    "inline_checks_total": 7,
+    "inline_checks_matched": 7
+  },
+  "tables": [
+    {
+      "table": 1,
+      "label": "tab:workloads",
+      "title": "Workload families",
+      "kind": "numeric",
+      "csv_file": "output/tables/table01_workloads.csv",
+      "n_rows": 4,
+      "n_columns": 6,
+      "n_cells_checked": 24,
+      "n_cells_matched": 24,
+      "n_cells_mismatched": 0,
+      "mismatches": [],
+      "notes": []
+    },
+    {
+      "table": 2,
+      "label": "tab:chunk",
+      "title": "Static prefill chunk size effect (Sarathi scheduler)",
+      "kind": "numeric",
+      "csv_file": "output/tables/table02_chunk.csv",
+      "n_rows": 9,
+      "n_columns": 5,
+      "n_cells_checked": 45,
+      "n_cells_matched": 45,
+      "n_cells_mismatched": 0,
+      "mismatches": [],
+      "notes": []
+    },
+    {
+      "table": 3,
+      "label": "tab:mem",
+      "title": "KV-cache pressure (shared-cache accounting)",
+      "kind": "numeric",
+      "csv_file": "output/tables/table03_mem.csv",
+      "n_rows": 9,
+      "n_columns": 4,
+      "n_cells_checked": 36,
+      "n_cells_matched": 36,
+      "n_cells_mismatched": 0,
+      "mismatches": [],
+      "notes": []
+    },
+    {
+      "table": 4,
+      "label": "tab:position",
+      "title": "Qualitative positioning comparison",
+      "kind": "qualitative",
+      "csv_file": "output/tables/table04_position.csv",
+      "n_rows": 9,
+      "n_columns": 4,
+      "n_cells_checked": 36,
+      "n_cells_matched": 36,
+      "n_cells_mismatched": 0,
+      "mismatches": [],
+      "notes": [
+        "Qualitative positioning matrix; cell texts verified verbatim after LaTeX command stripping."
+      ]
+    },
+    {
+      "table": 5,
+      "label": "tab:calib",
+      "title": "Per-device cost model calibration",
+      "kind": "numeric",
+      "csv_file": "output/tables/table05_calib.csv",
+      "n_rows": 2,
+      "n_columns": 6,
+      "n_cells_checked": 12,
+      "n_cells_matched": 12,
+      "n_cells_mismatched": 0,
+      "mismatches": [],
+      "notes": []
+    },
+    {
+      "table": 6,
+      "label": "tab:capacity",
+      "title": "Capacity at 90% joint-SLO attainment",
+      "kind": "numeric",
+      "csv_file": "output/tables/table06_capacity.csv",
+      "n_rows": 4,
+      "n_columns": 7,
+      "n_cells_checked": 28,
+      "n_cells_matched": 28,
+      "n_cells_mismatched": 0,
+      "mismatches": [],
+      "notes": [
+        "Capacities are linearly interpolated to 90% joint-SLO on the mean-of-3-seeds curve; PAKS vs. best uses unrounded capacities and strongest baseline, matching caption."
+      ]
+    },
+    {
+      "table": 7,
+      "label": "tab:tail",
+      "title": "Tail latency at comparable operating points",
+      "kind": "numeric",
+      "csv_file": "output/tables/table07_tail.csv",
+      "n_rows": 8,
+      "n_columns": 6,
+      "n_cells_checked": 48,
+      "n_cells_matched": 48,
+      "n_cells_mismatched": 0,
+      "mismatches": [],
+      "notes": []
+    },
+    {
+      "table": 8,
+      "label": "tab:prefix",
+      "title": "Prefix popularity and cache hit rate / p99 TTFT",
+      "kind": "numeric",
+      "csv_file": "output/tables/table08_prefix.csv",
+      "n_rows": 12,
+      "n_columns": 4,
+      "n_cells_checked": 48,
+      "n_cells_matched": 48,
+      "n_cells_mismatched": 0,
+      "mismatches": [],
+      "notes": [
+        "Hit rate uses cache_hit_pct; in these grids preemption does not fire so cache_hit_pct equals hit_requests_pct (fraction of admitted requests with a cached prefix)."
+      ]
+    },
+    {
+      "table": 9,
+      "label": "tab:ablation",
+      "title": "Component ablation",
+      "kind": "numeric",
+      "csv_file": "output/tables/table09_ablation.csv",
+      "n_rows": 3,
+      "n_columns": 6,
+      "n_cells_checked": 18,
+      "n_cells_matched": 18,
+      "n_cells_mismatched": 0,
+      "mismatches": [],
+      "notes": [
+        "Delta cache (pp) is the difference of the two reported 1-decimal column means (w/o cache minus PAKS), matching the manuscript arithmetic."
+      ]
+    },
+    {
+      "table": 10,
+      "label": "tab:factorial",
+      "title": "2x2 factorial over routing and memory policy",
+      "kind": "numeric",
+      "csv_file": "output/tables/table10_factorial.csv",
+      "n_rows": 8,
+      "n_columns": 5,
+      "n_cells_checked": 40,
+      "n_cells_matched": 40,
+      "n_cells_mismatched": 0,
+      "mismatches": [],
+      "notes": [
+        "exp13_factorial.csv holds all 168 runs (14 (mix, rate, chunk) blocks); Table 10 reports the 8 blocks exported here. Interaction uses unrounded cell means."
+      ]
+    },
+    {
+      "table": 11,
+      "label": "tab:band",
+      "title": "Routing band width sweep",
+      "kind": "numeric",
+      "csv_file": "output/tables/table11_band.csv",
+      "n_rows": 18,
+      "n_columns": 7,
+      "n_cells_checked": 126,
+      "n_cells_matched": 126,
+      "n_cells_mismatched": 0,
+      "mismatches": [],
+      "notes": [
+        "Source: exp6_band_mem.csv (shared-cache accounting).",
+        "Hit rate uses cache_hit_pct; in these grids preemption does not fire so cache_hit_pct equals hit_requests_pct (fraction of admitted requests with a cached prefix)."
+      ]
+    },
+    {
+      "table": 12,
+      "label": "tab:sens",
+      "title": "Cost-model perturbation sensitivity (+/-20%)",
+      "kind": "numeric",
+      "csv_file": "output/tables/table12_sens.csv",
+      "n_rows": 6,
+      "n_columns": 4,
+      "n_cells_checked": 24,
+      "n_cells_matched": 24,
+      "n_cells_mismatched": 0,
+      "mismatches": [],
+      "notes": []
+    },
+    {
+      "table": 13,
+      "label": "tab:trace",
+      "title": "Trace-driven replay joint-SLO attainment",
+      "kind": "numeric",
+      "csv_file": "output/tables/table13_trace.csv",
+      "n_rows": 9,
+      "n_columns": 6,
+      "n_cells_checked": 54,
+      "n_cells_matched": 54,
+      "n_cells_mismatched": 0,
+      "mismatches": [],
+      "notes": []
+    },
+    {
+      "table": 14,
+      "label": "tab:fair",
+      "title": "Strictest-tier attainment and Jain fairness",
+      "kind": "numeric",
+      "csv_file": "output/tables/table14_fair.csv",
+      "n_rows": 6,
+      "n_columns": 6,
+      "n_cells_checked": 36,
+      "n_cells_matched": 36,
+      "n_cells_mismatched": 0,
+      "mismatches": [],
+      "notes": []
+    }
+  ],
+  "inline_checks": [
+    {
+      "id": "section5_conversational_inline",
+      "description": "Section 5 conversational attainment at 30/40/50 req/s and chat capacity gain vs. vLLM and strongest baseline",
+      "source": [
+        "data/processed/exp1_load.csv"
+      ],
+      "computed": {
+        "chat_30": {
+          "paks": "96.8",
+          "vllm": "88.7",
+          "sarathi": "89.0"
+        },
+        "chat_40": {
+          "paks": "79.5",
+          "vllm": "51.9",
+          "sarathi": "51.1"
+        },
+        "chat_50": {
+          "paks": "41.1",
+          "vllm": "15.3",
+          "sarathi": "13.1"
+        },
+        "capacity_chat_paks": "33.9",
+        "gain_over_vllm_pct": "+19.0%",
+        "gain_over_best_baseline_pct": "+2.9%"
+      },
+      "manuscript": {
+        "chat_30": {
+          "paks": "96.8",
+          "vllm": "88.7",
+          "sarathi": "89.0"
+        },
+        "chat_40": {
+          "paks": "79.5",
+          "vllm": "51.9",
+          "sarathi": "51.1"
+        },
+        "chat_50": {
+          "paks": "41.1",
+          "vllm": "15.3",
+          "sarathi": "13.1"
+        },
+        "capacity_chat_paks": "33.9",
+        "gain_over_vllm_pct": "+19.0%",
+        "gain_over_best_baseline_pct": "+2.9%"
+      },
+      "match": true
+    },
+    {
+      "id": "section5_band_inline",
+      "description": "Band sweep inline comparisons (29.7 vs. 34.4; 79.5/78.8; 41.1/40.2; beta=0 gaps 13.1 and 18.3 points)",
+      "source": [
+        "data/processed/exp6_band_mem.csv"
+      ],
+      "computed": {
+        "rag20_beta30_vs_betaInf": "29.7 vs. 34.4",
+        "chat40_beta80_vs_beta30": "79.5 vs. 78.8",
+        "chat50_beta80_vs_beta30": "41.1 vs. 40.2",
+        "chat40_beta80_vs_beta0_diff": "13.1",
+        "chat50_beta80_vs_beta0_diff": "18.3"
+      },
+      "manuscript": {
+        "rag20_beta30_vs_betaInf": "29.7 vs. 34.4",
+        "chat40_beta80_vs_beta30": "79.5 vs. 78.8",
+        "chat50_beta80_vs_beta30": "41.1 vs. 40.2",
+        "chat40_beta80_vs_beta0_diff": "13.1",
+        "chat50_beta80_vs_beta0_diff": "18.3"
+      },
+      "match": true
+    },
+    {
+      "id": "table9_caption_tier_and_jain",
+      "description": "Table 9 caption: removing adaptive chunk moves strictest-tier attainment by -1.2 to +0.3 points and Jain index by at most 0.02 (point-mean over seeds)",
+      "source": [
+        "data/processed/exp4_ablation.csv"
+      ],
+      "computed": {
+        "strictest_tier_min": "-1.2",
+        "strictest_tier_max": "+0.3",
+        "jain_max_abs": "0.02"
+      },
+      "manuscript": {
+        "strictest_tier_min": "-1.2",
+        "strictest_tier_max": "+0.3",
+        "jain_max_abs": "0.02"
+      },
+      "match": true
+    },
+    {
+      "id": "section5_bursts_and_abstract_inline",
+      "description": "Abstract and Section 5 burst attainment (81.0/57.9/91.1 etc.), chat p99 TPOT 136.0 -> 75.3 ms, and 16.8-point burst gain over vLLM",
+      "source": [
+        "data/processed/exp5_burst.csv"
+      ],
+      "computed": {
+        "PAKS": [
+          "81.0",
+          "57.9",
+          "91.1"
+        ],
+        "vLLM": [
+          "64.2",
+          "49.8",
+          "86.7"
+        ],
+        "Sarathi": [
+          "62.9",
+          "46.6",
+          "89.8"
+        ],
+        "Affinity": [
+          "70.6",
+          "50.8",
+          "86.7"
+        ],
+        "chat_tpot_vllm_ms": "136.0",
+        "chat_tpot_paks_ms": "75.3",
+        "chat_gain_over_vllm_pp": "16.8"
+      },
+      "manuscript": {
+        "PAKS": [
+          "81.0",
+          "57.9",
+          "91.1"
+        ],
+        "vLLM": [
+          "64.2",
+          "49.8",
+          "86.7"
+        ],
+        "Sarathi": [
+          "62.9",
+          "46.6",
+          "89.8"
+        ],
+        "Affinity": [
+          "70.6",
+          "50.8",
+          "86.7"
+        ],
+        "chat_tpot_vllm_ms": "136.0",
+        "chat_tpot_paks_ms": "75.3",
+        "chat_gain_over_vllm_pp": "16.8"
+      },
+      "match": true
+    },
+    {
+      "id": "section5_burst_chunk_probe_inline",
+      "description": "Section 5 burst-chunk probe: attainment change when removing adaptive chunk (mean ± sample stdev over three seeds, paks_nochunk minus paks)",
+      "source": [
+        "data/processed/exp10_burst_chunk.csv"
+      ],
+      "computed": {
+        "chat_20": "+0.7 ± 1.0",
+        "rag_12": "-1.2 ± 2.0",
+        "longctx_5": "-0.2 ± 0.2"
+      },
+      "manuscript": {
+        "chat_20": "+0.7 ± 1.0",
+        "rag_12": "-1.2 ± 2.0",
+        "longctx_5": "-0.2 ± 0.2"
+      },
+      "match": true
+    },
+    {
+      "id": "section5_batch_cap_scale_inline",
+      "description": "Section 5 parameter-sensitivity note: scaling max_batch by 0.75 and 1.25 moves chat PAKS attainment between 79.5% and 79.7%",
+      "source": [
+        "data/processed/exp11_param_sens.csv"
+      ],
+      "computed": "79.5 to 79.7",
+      "manuscript": "79.5 to 79.7",
+      "match": true
+    },
+    {
+      "id": "abstract_longctx_capacity_inline",
+      "description": "Abstract and Section 1: long-context capacity relative to fixed-512 chunked baseline (Sarathi)",
+      "source": [
+        "data/processed/exp1_load.csv"
+      ],
+      "computed": "-3.8%",
+      "manuscript": "-3.8%",
+      "match": true
+    }
+  ]
+}

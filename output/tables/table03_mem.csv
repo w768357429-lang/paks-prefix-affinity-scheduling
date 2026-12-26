@@ -1,0 +1,10 @@
+workload,policy,Mean KV occupancy (%),Peak KV occupancy (%),Preemptions,Joint-SLO (%)
+"chat, 50 req/s",vLLM-style,2.34,74.9,0.0,15.3
+"chat, 50 req/s",Affinity,1.41,49.9,0.0,44.2
+"chat, 50 req/s",PAKS,1.37,32.7,0.0,41.1
+"rag, 20 req/s",vLLM-style,3.07,97.5,23.3,16.4
+"rag, 20 req/s",Affinity,2.28,92.4,0.0,37.7
+"rag, 20 req/s",PAKS,2.12,81.9,0.0,31.2
+"batch, 20 req/s",vLLM-style,3.55,103.3,0.0,13.2
+"batch, 20 req/s",Affinity,2.82,97.8,0.0,14.2
+"batch, 20 req/s",PAKS,2.81,94.3,0.0,12.9

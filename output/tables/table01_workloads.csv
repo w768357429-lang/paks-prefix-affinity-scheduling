@@ -1,0 +1,5 @@
+family,uniq_mu,uniq_sigma,gen_mu,gen_sigma,ttft_slo_ms,tpot_slo_ms
+chat,5.0,0.75,4.4,0.85,1000,50
+rag,6.9,0.60,4.6,0.70,2500,80
+longctx,8.0,0.55,4.2,0.65,4000,100
+batch,6.2,0.55,6.4,0.50,3000,60

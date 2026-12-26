@@ -1,0 +1,10 @@
+{
+  "placements": 3000,
+  "workers": 8,
+  "profile": "4xA100+4xA10",
+  "mean_us": 82.2,
+  "p50_us": 76.7,
+  "p99_us": 188.0,
+  "max_us": 374.0,
+  "python": "3.13.18"
+}

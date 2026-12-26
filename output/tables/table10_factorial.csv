@@ -1,0 +1,9 @@
+workload,prefill_chunk,Gate evict,Gate preempt,Least evict,Least preempt,Interaction
+"chat, 30 req/s",inf,96.78,96.78,88.68,88.68,0.00
+"chat, 40 req/s",inf,79.33,79.33,51.90,51.90,0.00
+"chat, 50 req/s",inf,44.17,44.17,15.29,15.29,0.00
+"rag, 16 req/s",inf,90.59,90.59,84.37,84.37,0.00
+"rag, 20 req/s",inf,39.13,39.13,19.41,16.41,-3.00
+"longctx, 9 req/s",inf,21.04,20.70,19.75,1.37,-18.04
+"longctx, 9 req/s",512,22.38,22.38,17.56,17.56,0.00
+"batch, 20 req/s",inf,13.61,13.61,13.25,13.25,0.00
